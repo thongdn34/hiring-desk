@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "sequence",
+  "quality": "showcase",
+  "specification": {
+    "path": "c:\\Users\\PC\\Documents\\hiring-desk\\.archify\\sequence-web-request-20261104-185256\\candidate.json",
+    "sha256": "fd8fe867d08bbe508980b153c94de0efb2770a7465e72b442586a88265b0e847",
+    "bytes": 3683
+  },
+  "artifact": {
+    "path": "c:\\Users\\PC\\Documents\\hiring-desk\\.archify\\sequence-web-request-20261104-185256\\web-request.html"
+  },
+  "gates": {
+    "validate": "fail",
+    "deliver": "not-run",
+    "check": "not-run",
+    "browser-check": "not-run"
+  },
+  "failedStage": "validate",
+  "diagnostics": [
+    {
+      "code": "repository-evidence/url-invalid",
+      "severity": "error",
+      "message": "/meta/repository/url must be a credential-free HTTP(S) or Git SSH repository address without query, fragment, or dot segments.",
+      "subject": {
+        "surface": "repository-evidence",
+        "path": "/meta/repository/url"
+      },
+      "supportedFixes": [
+        "run `git remote get-url origin` inside --repo-root and declare that credential-free address",
+        "use link_mode: local-only for internal repositories"
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 1,
+    "shown": 1,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\PC\\Documents\\hiring-desk\\.archify\\sequence-web-request-20261104-185256\\web-request.finalize.json",
+    "summaryReceipt": "C:\\Users\\PC\\Documents\\hiring-desk\\.archify\\sequence-web-request-20261104-185256\\web-request.finalize-summary.json"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 378,
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "nextAction": {
+    "action": "edit-in-place",
+    "candidate": "c:\\Users\\PC\\Documents\\hiring-desk\\.archify\\sequence-web-request-20261104-185256\\candidate.json",
+    "constraint": "Preserve unaffected semantics and geometry; apply each diagnostic's supportedFixes, or the fix its message names, and do not replace the whole candidate.",
+    "then": "finalize-once"
+  }
+}

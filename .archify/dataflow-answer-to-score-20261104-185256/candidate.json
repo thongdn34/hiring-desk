@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "From an answer to a score",
+    "locale": "en",
+    "output": ".archify/dataflow-answer-to-score-20261104-185256/answer-to-score.html",
+    "quality_profile": "showcase"
+  },
+  "stages": [
+    {
+      "label": "Submit"
+    },
+    {
+      "label": "Queue"
+    },
+    {
+      "label": "Grade"
+    },
+    {
+      "label": "Store"
+    },
+    {
+      "label": "Show"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "typed",
+      "type": "backend",
+      "label": "Typed answer",
+      "sublabel": "question text",
+      "stage": 0,
+      "row": 0
+    },
+    {
+      "id": "audio",
+      "type": "backend",
+      "label": "Audio file",
+      "sublabel": "no transcript",
+      "stage": 0,
+      "row": 2
+    },
+    {
+      "id": "queued",
+      "type": "database",
+      "label": "Queued job",
+      "sublabel": "status stays queued",
+      "stage": 1,
+      "row": 0
+    },
+    {
+      "id": "person",
+      "type": "database",
+      "label": "Needs a person",
+      "sublabel": "no score",
+      "stage": 1,
+      "row": 2
+    },
+    {
+      "id": "worker",
+      "type": "backend",
+      "label": "Worker",
+      "sublabel": "SKIP LOCKED",
+      "stage": 2,
+      "row": 0
+    },
+    {
+      "id": "gemini",
+      "type": "cloud",
+      "label": "Gemini",
+      "sublabel": "JSON only",
+      "stage": 2,
+      "row": 2
+    },
+    {
+      "id": "scored",
+      "type": "database",
+      "label": "Scored job",
+      "sublabel": "1 to 4",
+      "stage": 3,
+      "row": 0
+    },
+    {
+      "id": "failed",
+      "type": "database",
+      "label": "Failed job",
+      "sublabel": "no score",
+      "stage": 3,
+      "row": 2
+    },
+    {
+      "id": "board",
+      "type": "frontend",
+      "label": "HR board",
+      "sublabel": "suggestion",
+      "stage": 4,
+      "row": 1
+    }
+  ],
+  "flows": [
+    {
+      "id": "text-job",
+      "from": "typed",
+      "to": "queued",
+      "label": "text job",
+      "variant": "emphasis"
+    },
+    {
+      "id": "audio-skip",
+      "from": "audio",
+      "to": "person",
+      "label": "skip model",
+      "variant": "default"
+    },
+    {
+      "id": "claim",
+      "from": "queued",
+      "to": "worker",
+      "label": "claim lease",
+      "variant": "emphasis"
+    },
+    {
+      "id": "prompt",
+      "from": "worker",
+      "to": "gemini",
+      "label": "answer text",
+      "variant": "emphasis"
+    },
+    {
+      "id": "json",
+      "from": "gemini",
+      "to": "worker",
+      "label": "score JSON",
+      "variant": "default"
+    },
+    {
+      "id": "valid",
+      "from": "worker",
+      "to": "scored",
+      "label": "valid 1-4",
+      "variant": "emphasis"
+    },
+    {
+      "id": "bad",
+      "from": "worker",
+      "to": "failed",
+      "label": "bad output",
+      "variant": "default"
+    },
+    {
+      "id": "demand",
+      "from": "worker",
+      "to": "person",
+      "label": "grade demand",
+      "variant": "default"
+    },
+    {
+      "id": "show",
+      "from": "scored",
+      "to": "board",
+      "label": "suggestion",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "When a number is stored",
+      "items": [
+        "Only a valid 1-4 with a reason becomes scored",
+        "The lease is committed before the model call"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "When no number is stored",
+      "items": [
+        "Audio is never sent to the model",
+        "Bad JSON fails the job on that response",
+        "A grade demand still calls the model once, then drops the number"
+      ]
+    }
+  ]
+}

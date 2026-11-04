@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "running",
+  "type": "sequence",
+  "quality": "showcase",
+  "startedAt": "2026-11-04T11:50:27.180Z",
+  "specification": {
+    "path": "c:\\Users\\PC\\Documents\\hiring-desk\\.archify\\sequence-web-request-20261104-184800\\candidate.json",
+    "sha256": "4ab5641b57b8f41aa07cc15161246501895f5e684e5c4bd291e15f0989729e9d",
+    "bytes": 3565
+  },
+  "artifact": {
+    "path": "c:\\Users\\PC\\Documents\\hiring-desk\\.archify\\sequence-web-request-20261104-184800\\web-request.html"
+  },
+  "stages": {},
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [],
+  "evidence": {
+    "receipt": "C:\\Users\\PC\\Documents\\hiring-desk\\.archify\\sequence-web-request-20261104-184800\\web-request.finalize.json",
+    "summaryReceipt": "C:\\Users\\PC\\Documents\\hiring-desk\\.archify\\sequence-web-request-20261104-184800\\web-request.finalize-summary.json"
+  },
+  "visualReview": "not-requested"
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "sequence",
+  "quality": "showcase",
+  "specification": {
+    "path": "c:\\Users\\PC\\Documents\\hiring-desk\\.archify\\sequence-web-request-20261104-185148\\candidate.json",
+    "sha256": "1294118bf1db3663c094c082b0b3b6b5a66a582f5705306c17163dbd6bdaf327",
+    "bytes": 3565
+  },
+  "artifact": {
+    "path": "c:\\Users\\PC\\Documents\\hiring-desk\\.archify\\sequence-web-request-20261104-185148\\web-request.html"
+  },
+  "gates": {
+    "validate": "not-run",
+    "deliver": "fail",
+    "check": "not-run",
+    "browser-check": "not-run"
+  },
+  "failedStage": "deliver",
+  "diagnostics": [
+    {
+      "code": "delivery/ownership-lost",
+      "severity": "error",
+      "message": "Delivery ownership was lost for \"C:\\Users\\PC\\Documents\\hiring-desk\\.archify\\sequence-web-request-20261104-185148\\web-request.html\": Delivery ownership was lost while attempting to release the delivery lock: an owned lock path no longer names the entry created by this attempt",
+      "subject": {
+        "output": "C:\\Users\\PC\\Documents\\hiring-desk\\.archify\\sequence-web-request-20261104-185148\\web-request.html",
+        "lock": "C:\\Users\\PC\\Documents\\hiring-desk\\.archify\\sequence-web-request-20261104-185148\\.archify-delivery-lock.json"
+      },
+      "evidence": {
+        "reason": "an owned lock path no longer names the entry created by this attempt",
+        "operation": "release the delivery lock",
+        "lock": "C:\\Users\\PC\\Documents\\hiring-desk\\.archify\\sequence-web-request-20261104-185148\\.archify-delivery-lock.json",
+        "expectedReceiptId": "91764540-ab09-4ea6-a0e4-5d26c38ffaa1",
+        "lockState": {
+          "code": "owned-delivery-lock-changed-during-inspection",
+          "filePath": "C:\\Users\\PC\\Documents\\hiring-desk\\.archify\\sequence-web-request-20261104-185148\\.archify-delivery-lock.json"
+        },
+        "initializationError": "Delivery lock path identity could not be verified safely."
+      },
+      "supportedFixes": [
+        "leave the replacement lock and journal untouched, inspect the reported owner, then retry only after that attempt finishes or is recovered"
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 1,
+    "shown": 1,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\PC\\Documents\\hiring-desk\\.archify\\sequence-web-request-20261104-185148\\web-request.finalize.json",
+    "summaryReceipt": "C:\\Users\\PC\\Documents\\hiring-desk\\.archify\\sequence-web-request-20261104-185148\\web-request.finalize-summary.json"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 244,
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  }
+}

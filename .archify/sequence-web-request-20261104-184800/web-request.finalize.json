@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "sequence",
+  "quality": "showcase",
+  "startedAt": "2026-11-04T11:51:27.874Z",
+  "specification": {
+    "path": "c:\\Users\\PC\\Documents\\hiring-desk\\.archify\\sequence-web-request-20261104-184800\\candidate.json",
+    "sha256": "4ab5641b57b8f41aa07cc15161246501895f5e684e5c4bd291e15f0989729e9d",
+    "bytes": 3565
+  },
+  "artifact": {
+    "path": "c:\\Users\\PC\\Documents\\hiring-desk\\.archify\\sequence-web-request-20261104-184800\\web-request.html"
+  },
+  "stages": {
+    "validate": {
+      "status": "not-run",
+      "execution": "embedded-in-deliver"
+    },
+    "deliver": {
+      "status": "fail",
+      "exitCode": 1,
+      "durationMs": 107,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "c:\\Users\\PC\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "sequence",
+        "c:\\Users\\PC\\Documents\\hiring-desk\\.archify\\sequence-web-request-20261104-184800\\candidate.json",
+        "c:\\Users\\PC\\Documents\\hiring-desk\\.archify\\sequence-web-request-20261104-184800\\web-request.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "c:\\Users\\PC\\Documents\\hiring-desk",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "deliver",
+        "receiptId": "eacc3837-ab55-415d-97f2-a9f533ffe113",
+        "stage": "prepare",
+        "type": "sequence",
+        "input": "c:\\Users\\PC\\Documents\\hiring-desk\\.archify\\sequence-web-request-20261104-184800\\candidate.json",
+        "output": "C:\\Users\\PC\\Documents\\hiring-desk\\.archify\\sequence-web-request-20261104-184800\\web-request.html",
+        "error": "Could not start delivery for \"C:\\Users\\PC\\Documents\\hiring-desk\\.archify\\sequence-web-request-20261104-184800\\web-request.html\": Delivery ownership was lost while attempting to release the delivery lock: an owned lock path no longer names the entry created by this attempt",
+        "diagnostics": [
+          {
+            "code": "delivery/ownership-lost",
+            "severity": "error",
+            "message": "Delivery ownership was lost for \"C:\\Users\\PC\\Documents\\hiring-desk\\.archify\\sequence-web-request-20261104-184800\\web-request.html\": Delivery ownership was lost while attempting to release the delivery lock: an owned lock path no longer names the entry created by this attempt",
+            "subject": {
+              "output": "C:\\Users\\PC\\Documents\\hiring-desk\\.archify\\sequence-web-request-20261104-184800\\web-request.html",
+              "lock": "C:\\Users\\PC\\Documents\\hiring-desk\\.archify\\sequence-web-request-20261104-184800\\.archify-delivery-lock.json"
+            },
+            "evidence": {
+              "reason": "an owned lock path no longer names the entry created by this attempt",
+              "operation": "release the delivery lock",
+              "lock": "C:\\Users\\PC\\Documents\\hiring-desk\\.archify\\sequence-web-request-20261104-184800\\.archify-delivery-lock.json",
+              "expectedReceiptId": "eacc3837-ab55-415d-97f2-a9f533ffe113",
+              "lockState": {
+                "code": "owned-delivery-lock-changed-during-inspection",
+                "filePath": "C:\\Users\\PC\\Documents\\hiring-desk\\.archify\\sequence-web-request-20261104-184800\\.archify-delivery-lock.json"
+              },
+              "initializationError": "Delivery lock path identity could not be verified safely."
+            },
+            "supportedFixes": [
+              "leave the replacement lock and journal untouched, inspect the reported owner, then retry only after that attempt finishes or is recovered"
+            ]
+          }
+        ],
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "delivery/ownership-lost",
+      "severity": "error",
+      "message": "Delivery ownership was lost for \"C:\\Users\\PC\\Documents\\hiring-desk\\.archify\\sequence-web-request-20261104-184800\\web-request.html\": Delivery ownership was lost while attempting to release the delivery lock: an owned lock path no longer names the entry created by this attempt",
+      "subject": {
+        "output": "C:\\Users\\PC\\Documents\\hiring-desk\\.archify\\sequence-web-request-20261104-184800\\web-request.html",
+        "lock": "C:\\Users\\PC\\Documents\\hiring-desk\\.archify\\sequence-web-request-20261104-184800\\.archify-delivery-lock.json"
+      },
+      "evidence": {
+        "reason": "an owned lock path no longer names the entry created by this attempt",
+        "operation": "release the delivery lock",
+        "lock": "C:\\Users\\PC\\Documents\\hiring-desk\\.archify\\sequence-web-request-20261104-184800\\.archify-delivery-lock.json",
+        "expectedReceiptId": "eacc3837-ab55-415d-97f2-a9f533ffe113",
+        "lockState": {
+          "code": "owned-delivery-lock-changed-during-inspection",
+          "filePath": "C:\\Users\\PC\\Documents\\hiring-desk\\.archify\\sequence-web-request-20261104-184800\\.archify-delivery-lock.json"
+        },
+        "initializationError": "Delivery lock path identity could not be verified safely."
+      },
+      "supportedFixes": [
+        "leave the replacement lock and journal untouched, inspect the reported owner, then retry only after that attempt finishes or is recovered"
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "C:\\Users\\PC\\Documents\\hiring-desk\\.archify\\sequence-web-request-20261104-184800\\web-request.finalize.json",
+    "summaryReceipt": "C:\\Users\\PC\\Documents\\hiring-desk\\.archify\\sequence-web-request-20261104-184800\\web-request.finalize-summary.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "deliver",
+  "finishedAt": "2026-11-04T11:51:28.159Z",
+  "durationMs": 284,
+  "update": {
+    "status": "unavailable",
+    "installedVersion": null,
+    "availableVersion": null,
+    "releaseNotes": null,
+    "checkedAt": null,
+    "source": null,
+    "noticeRequired": false,
+    "noticeText": null,
+    "reason": "invalid-local-release"
+  }
+}

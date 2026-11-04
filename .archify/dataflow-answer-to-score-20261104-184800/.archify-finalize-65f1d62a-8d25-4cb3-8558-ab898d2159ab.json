@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "running",
+  "type": "dataflow",
+  "quality": "showcase",
+  "startedAt": "2026-11-04T11:50:27.180Z",
+  "specification": {
+    "path": "c:\\Users\\PC\\Documents\\hiring-desk\\.archify\\dataflow-answer-to-score-20261104-184800\\candidate.json",
+    "sha256": "d401195c2369f8e5d02405fd54f0690a91aaace8c1ac0d4fb44bb03457047746",
+    "bytes": 4307
+  },
+  "artifact": {
+    "path": "c:\\Users\\PC\\Documents\\hiring-desk\\.archify\\dataflow-answer-to-score-20261104-184800\\answer-to-score.html"
+  },
+  "stages": {},
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [],
+  "evidence": {
+    "receipt": "C:\\Users\\PC\\Documents\\hiring-desk\\.archify\\dataflow-answer-to-score-20261104-184800\\answer-to-score.finalize.json",
+    "summaryReceipt": "C:\\Users\\PC\\Documents\\hiring-desk\\.archify\\dataflow-answer-to-score-20261104-184800\\answer-to-score.finalize-summary.json"
+  },
+  "visualReview": "not-requested"
+}

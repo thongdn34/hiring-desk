@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "sequence",
+  "quality": "showcase",
+  "startedAt": "2026-11-04T11:53:00.512Z",
+  "specification": {
+    "path": "c:\\Users\\PC\\Documents\\hiring-desk\\.archify\\sequence-web-request-20261104-185256\\candidate.json",
+    "sha256": "fd8fe867d08bbe508980b153c94de0efb2770a7465e72b442586a88265b0e847",
+    "bytes": 3683
+  },
+  "artifact": {
+    "path": "c:\\Users\\PC\\Documents\\hiring-desk\\.archify\\sequence-web-request-20261104-185256\\web-request.html"
+  },
+  "stages": {
+    "validate": {
+      "status": "fail",
+      "exitCode": 1,
+      "durationMs": null,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "c:\\Users\\PC\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "sequence",
+        "c:\\Users\\PC\\Documents\\hiring-desk\\.archify\\sequence-web-request-20261104-185256\\candidate.json",
+        "c:\\Users\\PC\\Documents\\hiring-desk\\.archify\\sequence-web-request-20261104-185256\\web-request.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "c:\\Users\\PC\\Documents\\hiring-desk",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "deliver",
+        "receiptId": "e7fe6825-3b3b-4e48-ad7f-f3478b06087a",
+        "stage": "render",
+        "type": "sequence",
+        "input": "c:\\Users\\PC\\Documents\\hiring-desk\\.archify\\sequence-web-request-20261104-185256\\candidate.json",
+        "output": "C:\\Users\\PC\\Documents\\hiring-desk\\.archify\\sequence-web-request-20261104-185256\\web-request.html",
+        "error": "/meta/repository/url must be a credential-free HTTP(S) or Git SSH repository address without query, fragment, or dot segments.",
+        "diagnostics": [
+          {
+            "code": "repository-evidence/url-invalid",
+            "severity": "error",
+            "message": "/meta/repository/url must be a credential-free HTTP(S) or Git SSH repository address without query, fragment, or dot segments.",
+            "subject": {
+              "surface": "repository-evidence",
+              "path": "/meta/repository/url"
+            },
+            "evidence": {},
+            "supportedFixes": [
+              "run `git remote get-url origin` inside --repo-root and declare that credential-free address",
+              "use link_mode: local-only for internal repositories"
+            ]
+          }
+        ],
+        "provenance": "absent",
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      },
+      "execution": "embedded-in-deliver"
+    },
+    "deliver": {
+      "status": "not-run",
+      "execution": "blocked-by-validate"
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "repository-evidence/url-invalid",
+      "severity": "error",
+      "message": "/meta/repository/url must be a credential-free HTTP(S) or Git SSH repository address without query, fragment, or dot segments.",
+      "subject": {
+        "surface": "repository-evidence",
+        "path": "/meta/repository/url"
+      },
+      "evidence": {},
+      "supportedFixes": [
+        "run `git remote get-url origin` inside --repo-root and declare that credential-free address",
+        "use link_mode: local-only for internal repositories"
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "C:\\Users\\PC\\Documents\\hiring-desk\\.archify\\sequence-web-request-20261104-185256\\web-request.finalize.json",
+    "summaryReceipt": "C:\\Users\\PC\\Documents\\hiring-desk\\.archify\\sequence-web-request-20261104-185256\\web-request.finalize-summary.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "validate",
+  "finishedAt": "2026-11-04T11:53:00.890Z",
+  "durationMs": 378,
+  "update": {
+    "status": "unavailable",
+    "installedVersion": null,
+    "availableVersion": null,
+    "releaseNotes": null,
+    "checkedAt": null,
+    "source": null,
+    "noticeRequired": false,
+    "noticeText": null,
+    "reason": "invalid-local-release"
+  }
+}

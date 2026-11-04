@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Interview submit request",
+    "locale": "en",
+    "output": ".archify/sequence-web-request-20261104-184800/web-request.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "file:///C:/Users/PC/Documents/hiring-desk/.git",
+      "link_mode": "local-only",
+      "revision": "1a031ea6e3247df91eb780504198e1f113ce10b1"
+    }
+  },
+  "participants": [
+    {
+      "id": "browser",
+      "type": "external",
+      "label": "Browser",
+      "sublabel": "one interview",
+      "sources": [{ "path": "web/components/interview-form.tsx", "line": 78, "end_line": 79 }]
+    },
+    {
+      "id": "web",
+      "type": "frontend",
+      "label": "Next.js",
+      "sublabel": "/api rewrite",
+      "sources": [{ "path": "web/next.config.ts", "line": 4, "end_line": 7 }]
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "FastAPI",
+      "sublabel": "record_submission",
+      "sources": [
+        { "path": "backend/app/submissions.py", "line": 211, "end_line": 253 },
+        { "path": "backend/app/submissions.py", "line": 184, "end_line": 189 }
+      ]
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "Postgres",
+      "sublabel": "answers and jobs",
+      "sources": [{ "path": "backend/app/models.py", "line": 88, "end_line": 116 }]
+    }
+  ],
+  "segments": [
+    { "from": 150, "to": 230, "label": "Open" },
+    { "from": 240, "to": 620, "label": "Submit" }
+  ],
+  "messages": [
+    { "id": "open", "from": "browser", "to": "web", "y": 160, "label": "GET /interview", "variant": "default" },
+    { "id": "form", "from": "web", "to": "browser", "y": 200, "label": "question form", "variant": "return" },
+    {
+      "id": "post",
+      "from": "browser",
+      "to": "web",
+      "y": 260,
+      "label": "POST /api/interviews",
+      "variant": "emphasis",
+      "note": "Cookie is included. All six answers are required."
+    },
+    {
+      "id": "rewrite",
+      "from": "web",
+      "to": "api",
+      "y": 320,
+      "label": "POST /interviews",
+      "variant": "emphasis",
+      "note": "The rewrite forwards the cookie."
+    },
+    {
+      "id": "write",
+      "from": "api",
+      "to": "db",
+      "y": 390,
+      "label": "insert answers and jobs",
+      "variant": "emphasis",
+      "note": "Text starts queued. Audio starts needs_a_person."
+    },
+    { "id": "committed", "from": "db", "to": "api", "y": 460, "label": "committed", "variant": "return" },
+    {
+      "id": "receipt",
+      "from": "api",
+      "to": "web",
+      "y": 510,
+      "label": "receipt and Set-Cookie",
+      "variant": "return",
+      "note": "The body has no score and no guide."
+    },
+    { "id": "show", "from": "web", "to": "browser", "y": 570, "label": "Your answer arrived.", "variant": "return" }
+  ],
+  "activations": [
+    { "participant": "web", "from": 160, "to": 584, "type": "frontend" },
+    { "participant": "api", "from": 320, "to": 540, "type": "backend" },
+    { "participant": "db", "from": 390, "to": 474, "type": "database" }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "What this request does",
+      "items": [
+        "The browser talks only to Next.js",
+        "A complete submit creates one candidate",
+        "The receipt confirms arrival and lists the prompts"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "What it refuses",
+      "items": [
+        "A missing answer writes nothing",
+        "A second first submit from the same browser returns 409"
+      ]
+    }
+  ]
+}
