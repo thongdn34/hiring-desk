@@ -67,6 +67,8 @@ Pytest resets `hiring_desk_test` and does not call Gemini. Stop the worker befor
 
 The browser calls Next.js at `/api/...`. Next.js forwards that to the API and keeps the cookies. The interview submit is drawn in [Interview submit request](.archify/sequence-web-request-20261104-185345/web-request.html).
 
+![Interview submit request](docs/diagrams/interview-submit.png)
+
 Candidate, no session required to read:
 
 - `GET /roles`
@@ -90,6 +92,8 @@ HR, after `POST /hr/session` sets cookie `hd_hr`:
 ### From an answer to a score
 
 [From an answer to a score](.archify/dataflow-answer-to-score-20261104-185345/answer-to-score.html)
+
+![From an answer to a score](docs/diagrams/answer-to-score.png)
 
 A live submit writes six answers. Text starts as `queued`. Audio with no transcript starts as `needs_a_person` and is not sent to the model. `python -m app.seed_pack` writes the same tables for the pack files. A blank file is skipped. The later of two answers for one question counts.
 
