@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "6e3db406-3047-4329-95c5-3142cb4cb966",
+  "status": "current",
+  "command": "deliver",
+  "type": "sequence",
+  "input": "c:\\Users\\PC\\Documents\\hiring-desk\\.archify\\sequence-web-request-20261104-185345\\candidate.json",
+  "output": "C:\\Users\\PC\\Documents\\hiring-desk\\.archify\\sequence-web-request-20261104-185345\\web-request.html",
+  "specification": {
+    "sha256": "f7f1d467ffb89cef42cfe5c1f1cc9c7c3dc91efbcb388713aafee7597b132304",
+    "bytes": 3040
+  },
+  "artifact": {
+    "sha256": "954550fe897cd77fc8f7a444d0089661abf2f95cd81fe16391b5f8b564c90759",
+    "bytes": 833144
+  }
+}

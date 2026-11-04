@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "dataflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "c:\\Users\\PC\\Documents\\hiring-desk\\.archify\\dataflow-answer-to-score-20261104-185345\\candidate.json",
+    "sha256": "34b8d3c649599cf990ed47f3b85b88103e4c2e7c07d886e0b30d6c6dd04210e9",
+    "bytes": 3802
+  },
+  "artifact": {
+    "path": "c:\\Users\\PC\\Documents\\hiring-desk\\.archify\\dataflow-answer-to-score-20261104-185345\\answer-to-score.html",
+    "sha256": "d50d1f31ea09162749b918ef4353a7390e1e1c37fbad5733d3d4f2861f2a2688",
+    "bytes": 837314
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\PC\\Documents\\hiring-desk\\.archify\\dataflow-answer-to-score-20261104-185345\\answer-to-score.finalize.json",
+    "summaryReceipt": "C:\\Users\\PC\\Documents\\hiring-desk\\.archify\\dataflow-answer-to-score-20261104-185345\\answer-to-score.finalize-summary.json",
+    "browserCheckReceipt": "c:\\Users\\PC\\Documents\\hiring-desk\\.archify\\dataflow-answer-to-score-20261104-185345\\answer-to-score.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 2425,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

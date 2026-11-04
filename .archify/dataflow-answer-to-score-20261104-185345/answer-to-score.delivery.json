@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "12447203-c1d1-40e1-938d-146be5376d51",
+  "status": "current",
+  "command": "deliver",
+  "type": "dataflow",
+  "input": "c:\\Users\\PC\\Documents\\hiring-desk\\.archify\\dataflow-answer-to-score-20261104-185345\\candidate.json",
+  "output": "C:\\Users\\PC\\Documents\\hiring-desk\\.archify\\dataflow-answer-to-score-20261104-185345\\answer-to-score.html",
+  "specification": {
+    "sha256": "34b8d3c649599cf990ed47f3b85b88103e4c2e7c07d886e0b30d6c6dd04210e9",
+    "bytes": 3802
+  },
+  "artifact": {
+    "sha256": "d50d1f31ea09162749b918ef4353a7390e1e1c37fbad5733d3d4f2861f2a2688",
+    "bytes": 837314
+  }
+}
