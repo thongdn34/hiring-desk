@@ -1,0 +1,11 @@
+.env
+__pycache__/
+.pytest_cache/
+.coverage
+coverage/
+web/coverage/
+*.pyc
+.venv/
+web/node_modules/
+web/.next/
+.cursor/

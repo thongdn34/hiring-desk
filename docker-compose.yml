@@ -1,0 +1,60 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: hiring
+      POSTGRES_PASSWORD: hiring
+      POSTGRES_DB: hiring_desk
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  api:
+    image: hiring-desk-api
+    build:
+      context: ./backend
+    command:
+      ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port $${PORT:-8000}"]
+    environment:
+      PORT: "8000"
+      DATABASE_URL: postgresql+psycopg://hiring:hiring@postgres:5432/hiring_desk
+      TEST_DATABASE_URL: postgresql+psycopg://hiring:hiring@postgres:5432/hiring_desk_test
+      AUDIO_DIR: /data/audio
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+    ports:
+      - "8000:8000"
+    volumes:
+      - audio:/data/audio
+    depends_on:
+      - postgres
+
+  worker:
+    image: hiring-desk-api
+    build:
+      context: ./backend
+    command: ["python", "-m", "app.worker"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://hiring:hiring@postgres:5432/hiring_desk
+      AUDIO_DIR: /data/audio
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+    depends_on:
+      - postgres
+
+  web:
+    image: hiring-desk-web
+    build:
+      context: ./web
+    environment:
+      PORT: "3000"
+      API_URL: http://api:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+
+volumes:
+  pgdata:
+  audio:
